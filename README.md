@@ -1,20 +1,25 @@
+> **Archived TemporalCI test scenarios — November 2026. This repository is frozen with [TemporalCI](https://github.com/AndreKurait/TemporalCI). Its GitHub webhook is disabled. The configuration files are preserved as examples; do not treat archival as cancellation of any independently running workflows or schedules.**
+
 # TemporalCI-test
 
-A test repository for [TemporalCI](https://github.com/AndreKurait/TemporalCI) — demonstrating every feature of the CI/CD platform.
-
-![Build](https://your-temporalci-host/badge/AndreKurait/TemporalCI-test)
+Configured examples for the [TemporalCI](https://github.com/AndreKurait/TemporalCI) proof of concept. Some scenarios contain real Kubernetes, Helm, and optional EKS lifecycle commands; the utility examples include placeholders and do not establish complete feature support.
 
 ## Features Demonstrated
 
-### 6 Named Pipelines (`.temporalci/`)
+### 7 Named Pipeline Configurations (`.temporalci/`)
 
 | Pipeline | Trigger | Features Used |
 |----------|---------|---------------|
 | `ci.yaml` | push + PR | Matrix builds, service containers, DinD, conditionals, artifacts, gate, parameters, post hooks, path filtering |
 | `security.yaml` | push + weekly cron | Scheduled triggers, parallel steps |
 | `release.yaml` | tag push (`v*`) | Tag triggers, cross-compilation matrix (2×2), artifacts, parameters, gate |
-| `auto-label.yaml` | issue opened | Issue event handling, utility workflow (no pod) |
-| `branch-cleanup.yaml` | PR closed | PR lifecycle events, conditional (`startsWith`), utility workflow |
+| `auto-label.yaml` | issue opened | Placeholder for labeling; `command: true` does not invoke a label activity |
+| `branch-cleanup.yaml` | PR closed | Placeholder for cleanup; `command: true` does not delete branches |
+
+| `helm-e2e.yaml` | configured events | Helm/Kubernetes integration scenario; inspect commands before use |
+| `k8s-migration-e2e.yaml` | configured events | Migration scenario with optional EKS setup/teardown |
+
+The release configuration also contains a placeholder release-creation step. Schedule declarations alone do not establish active schedules. The capabilities below describe intended scenarios, not evidence of successful live execution.
 
 ### CI Pipeline Features
 
